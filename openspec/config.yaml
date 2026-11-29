@@ -1,0 +1,31 @@
+schema: spec-driven
+
+context: |
+  This project specifies the ai-os factory itself (scripts, workflows, skills, agent settings, the GitHub App's
+  jobs), not the product. It is a plain OpenSpec project, not a store, and it is not in specs/repos.yaml.
+  Factory code lives in the dev clones under repos/ (gitignored here): repos/workspace (scripts, skills, agent
+  adapters, compose, QA workflow, admin/), repos/specs (governance, templates, spec-check, card workflows) and
+  repos/.github (org index). repos/<svc> are touched only for factory-owned files (CI, Dockerfile test stage).
+  repos/specs/openspec/ is the product store: never edit it from here.
+  The rev 3 design is docs/; where it and the code on main differ, the code is the truth.
+  Repos are squash-only and every main is behind a ruleset: each repo's part ships as its own PR from fresh
+  origin/main, never stacked on another PR.
+
+rules:
+  proposal:
+    - 'List the repos the change touches (workspace, specs, .github, factory-specs) and, if one PR depends on another, the merge order.'
+    - 'Say whether the change edits a guardrail file (.claude/, .codex/, scripts/hooks/, any workflow, GUARDRAILS.md, CODEOWNERS, admin/org-setup.sh); those need explicit human review.'
+  specs:
+    - 'Requirements describe factory behavior: scripts, workflows, skills, agent settings, App actions.'
+    - 'Every scenario is checkable without the product: shellcheck, bash -n, running a script against a fixture, actionlint, or a named dry-run step. Never a Playwright test.'
+    - 'A delta spec for a capability not yet in openspec/specs/ starts with "## Purpose" (at least 50 characters), before "## ADDED Requirements".'
+  tasks:
+    - 'Group tasks by repo with a heading "## <n>. <repo>", repos from: workspace, specs, .github, factory-specs.'
+    - 'Each code repo group ends with "Open a PR from fresh origin/main".'
+    - 'Last group is "factory-specs": sync or archive the change after the PRs merge.'
+
+operations:
+  apply:
+    guidance:
+      - 'Edit only the clones under repos/; use plain git and gh, not the factory scripts or /factory:* skills.'
+      - 'Run shellcheck and bash -n on every changed script; record a dry-run check when no test is possible.'
