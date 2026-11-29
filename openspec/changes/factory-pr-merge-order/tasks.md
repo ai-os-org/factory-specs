@@ -22,8 +22,8 @@
 
 ## 5. workspace (rulesets, after `org-setup-factory-specs` and the four workflow PRs merge)
 
-- [ ] 5.1 `admin/org-setup.sh`: add `merge-order` (Actions, 15368) as a required check to the workspace, specs, .github and factory-specs rulesets, and update `admin/README.md`. Verify with `shellcheck`, and that the generated JSON contains the check for exactly those four repos
-- [ ] 5.2 Open a PR from fresh `origin/main` that carries a `Merge after:` line for the `org-setup-factory-specs` PR if that PR is still open, and verify `merge-order` passes once that PR has merged
+- [x] 5.1 `admin/org-setup.sh`: add `merge-order` (Actions, 15368) as a required check to the workspace, specs, .github and factory-specs rulesets, and update `admin/README.md`. Verify with `shellcheck`, and that the generated JSON contains the check for exactly those four repos
+- [x] 5.2 Open a PR from fresh `origin/main` that carries a `Merge after:` line for the `org-setup-factory-specs` PR if that PR is still open, and verify `merge-order` passes once that PR has merged
 
 ## Workflow follow-up
 
