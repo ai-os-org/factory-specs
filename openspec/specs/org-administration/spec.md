@@ -20,18 +20,22 @@ Repos SHALL default to public. The script SHALL warn when `VISIBILITY=private` i
 - **THEN** the script prints the warning
 
 ### Requirement: Repo settings
-Every repo SHALL allow only squash merges (title from the PR), delete branches on merge, and have Projects off. Only specs SHALL allow auto-merge. Secret scanning and push protection SHALL be on where the plan allows.
+Every repo, including factory-specs, SHALL allow only squash merges (title from the PR), delete branches on merge, and have Projects off. Only specs SHALL allow auto-merge. Secret scanning and push protection SHALL be on where the plan allows.
 
 #### Scenario: Merge commit attempted
 - **WHEN** someone tries a merge commit on any factory repo
 - **THEN** GitHub doesn't offer it
 
+#### Scenario: factory-specs settings drift
+- **WHEN** someone turns on merge commits in factory-specs and `org-setup.sh repos` runs again
+- **THEN** factory-specs is back to squash-only
+
 ### Requirement: Teams and access
-The teams architects, product-leads, platform and qa SHALL exist. Platform SHALL maintain every repo, architects and product-leads SHALL be able to push to specs, qa to e2e-tests, and architects to the services and web-app.
+The teams architects, product-leads, platform and qa SHALL exist. Platform SHALL maintain every repo, including factory-specs. Architects and product-leads SHALL be able to push to specs, qa to e2e-tests, and architects to the services and web-app.
 
 #### Scenario: Platform access
 - **WHEN** `repos` runs
-- **THEN** platform has maintain on every repo in REPOS
+- **THEN** platform has maintain on every repo in REPOS, factory-specs included
 
 ### Requirement: App environments
 `app` SHALL require the App to be installed on all repositories. It SHALL create a `factory` environment, deployable from main only, in specs, workspace and .github, holding `FACTORY_APP_CLIENT_ID` as a variable and `FACTORY_APP_KEY` as a secret, never as org or repo secrets.
@@ -42,7 +46,7 @@ The teams architects, product-leads, platform and qa SHALL exist. Platform SHALL
 
 ### Requirement: Rulesets
 Every default branch SHALL forbid deletion and force-push. In addition:
-- specs: a PR with 1 code-owner approval plus the `validate` check;
+- specs, factory-specs: a PR with 1 code-owner approval plus `validate`;
 - workspace: a PR with 1 code-owner approval;
 - services and web-app: a PR, plus `ci` from Actions and `factory/qa` from the App;
 - e2e-tests: the same, with 1 code-owner approval;
@@ -53,6 +57,14 @@ With `BYPASS_ADMINS=1`, org admins MAY merge PRs without the required approvals.
 #### Scenario: Direct push
 - **WHEN** someone pushes directly to workspace main
 - **THEN** GitHub rejects it
+
+#### Scenario: factory-specs without validate
+- **WHEN** a factory-specs PR's `validate` check fails
+- **THEN** GitHub refuses to merge it
+
+#### Scenario: Re-run on the live org
+- **WHEN** `org-setup.sh app` runs against ai-os-org, where the factory-specs ruleset was created by hand with the same rules
+- **THEN** it reports "ruleset factory-specs: updated" and the ruleset's rules are unchanged
 
 ### Requirement: Org repo index
 `repo-index` in `.github` SHALL run nightly and on dispatch. It SHALL read REPOSITORY.md from every non-archived repo the App can see and require front matter `name` (equal to the repo), `kind`, `owner` and `summary`. It SHALL fail for catalog repos that lack one, list the other repos that lack one as missing, and commit the built index as the App.
