@@ -16,7 +16,10 @@ not a factory session**.
   hold; their workflow rules (`./scripts/git.sh`, `/factory:*`, no plain git) do not apply here.
 - Never edit `repos/specs/openspec/`: that is the product store.
 - Each repo's part of a change is its own PR, branched from fresh `origin/main`. Never stack PRs: repos are
-  squash-only. When one PR needs another's key or file, say the merge order in both PR bodies.
+  squash-only.
+- When one PR needs another's key or file, put `Merge after: ai-os-org/<repo>#<number>` on its own line in the
+  dependent PR's body. The required `merge-order` check blocks the merge until that PR has merged; re-run the check
+  (or edit the body) once it has. A prerequisite closed without merging blocks until the line is removed or replaced.
 - Guardrail files need explicit human review, so call them out: `.claude/`, `.codex/`, `scripts/hooks/`,
   workflows, `GUARDRAILS.md`, `CODEOWNERS`, `admin/org-setup.sh`.
 - Run `shellcheck` and `bash -n` on every changed script.
