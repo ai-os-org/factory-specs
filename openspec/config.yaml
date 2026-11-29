@@ -13,7 +13,7 @@ context: |
 
 rules:
   proposal:
-    - 'List the repos the change touches (workspace, specs, .github, factory-specs) and, if one PR depends on another, the merge order.'
+    - 'List the repos the change touches (workspace, specs, .github, factory-specs) and which PR must merge before which.'
     - 'Say whether the change edits a guardrail file (.claude/, .codex/, scripts/hooks/, any workflow, GUARDRAILS.md, CODEOWNERS, admin/org-setup.sh); those need explicit human review.'
   specs:
     - 'Requirements describe factory behavior: scripts, workflows, skills, agent settings, App actions.'
@@ -21,7 +21,7 @@ rules:
     - 'A delta spec for a capability not yet in openspec/specs/ starts with "## Purpose" (at least 50 characters), before "## ADDED Requirements".'
   tasks:
     - 'Group tasks by repo with a heading "## <n>. <repo>", repos from: workspace, specs, .github, factory-specs.'
-    - 'Each code repo group ends with "Open a PR from fresh origin/main".'
+    - 'Each code repo group ends with "Open a PR from fresh origin/main"; a PR that needs another PR first carries "Merge after: ai-os-org/<repo>#<number>" in its body.'
     - 'Last group is "factory-specs": sync or archive the change after the PRs merge.'
 
 operations:
